@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Class-based dark mode: <html class="dark"> is set before paint by the theme script in layout.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+/*
+ * "Monochrome Essence" palette — only four colours: #FFFFFF, #E0E0E0, #616161, #212121.
+ * In-between shades are color-mix() blends of those four, so no other hue ever appears.
+ * Light tokens; ".paper" re-applies them inside dark mode (the light Contact panel).
+ */
+:root,
+.paper {
+  --white: #ffffff;
+  --silver: #e0e0e0;
+  --gray: #616161;
+  --charcoal: #212121;
+
+  --bg: color-mix(in srgb, var(--silver) 30%, var(--white));
+  --bg-elevated: var(--white);
+  --bg-muted: color-mix(in srgb, var(--silver) 60%, var(--white));
+  --fg: var(--charcoal);
+  --fg-muted: var(--gray);
+  --fg-subtle: color-mix(in srgb, var(--gray) 80%, var(--silver));
+  --border: var(--silver);
+  --border-strong: color-mix(in srgb, var(--gray) 35%, var(--silver));
+  --accent: var(--charcoal);
+  --accent-fg: var(--white);
+  --accent-soft: rgb(33 33 33 / 0.07);
+  --ring: rgb(33 33 33 / 0.35);
+  --topo: rgb(33 33 33 / 0.06);
+  --glass: rgb(255 255 255 / 0.8);
+  --success: var(--charcoal);
+  /* The one hue outside the monochrome palette: the "open to work" status dot. */
+  --live: #16a34a;
+  --shadow: 0 1px 2px rgb(33 33 33 / 0.05), 0 12px 32px -12px rgb(33 33 33 / 0.18);
+  color-scheme: light;
+}
+
+/* Dark base is #212121 — soft charcoal, deliberately not pure black. */
+.dark {
+  --bg: var(--charcoal);
+  --bg-elevated: color-mix(in srgb, var(--gray) 12%, var(--charcoal));
+  --bg-muted: color-mix(in srgb, var(--gray) 22%, var(--charcoal));
+  --fg: var(--white);
+  --fg-muted: color-mix(in srgb, var(--silver) 80%, var(--gray));
+  --fg-subtle: color-mix(in srgb, var(--silver) 45%, var(--gray));
+  --border: color-mix(in srgb, var(--gray) 35%, var(--charcoal));
+  --border-strong: color-mix(in srgb, var(--gray) 70%, var(--charcoal));
+  --accent: var(--white);
+  --accent-fg: var(--charcoal);
+  --accent-soft: rgb(255 255 255 / 0.08);
+  --ring: rgb(224 224 224 / 0.5);
+  --topo: rgb(255 255 255 / 0.06);
+  --glass: rgb(33 33 33 / 0.7);
+  --success: var(--white);
+  --live: #22c55e;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 40px -20px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-muted: var(--bg-muted);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-glass: var(--glass);
+  --color-success: var(--success);
+  --color-live: var(--live);
+  --shadow-soft: var(--shadow);
+  --font-sans: var(--font-jakarta), var(--font-myanmar), var(--font-thai), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-myanmar), var(--font-thai), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes dash {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                             */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Languages: <T> (src/components/i18n/t.tsx) renders every language; show only the one in <html data-locale>. */
+.i18n:not(.i18n-en) {
+  display: none;
+}
+html[data-locale="my"] .i18n-en,
+html[data-locale="zh"] .i18n-en,
+html[data-locale="th"] .i18n-en {
+  display: none;
+}
+html[data-locale="my"] .i18n-my,
+html[data-locale="zh"] .i18n-zh,
+html[data-locale="th"] .i18n-th {
+  display: inline;
+}
+/* Burmese and Thai stack marks above and below the line: give them room and no tight tracking. */
+.i18n-my,
+.i18n-th {
+  letter-spacing: normal;
+}
+.i18n-my {
+  line-height: 1.8;
+}
+.i18n-th {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Topographic contour background, tinted by --topo so it follows the theme */
+@utility topo-bg {
+  background-color: var(--topo);
+  mask-image: url("/topo.svg");
+  mask-size: 1400px auto;
+  mask-repeat: repeat;
+  -webkit-mask-image: url("/topo.svg");
+  -webkit-mask-size: 1400px auto;
+  -webkit-mask-repeat: repeat;
+}
+
+@utility glass {
+  background: var(--glass);
+  @apply backdrop-blur-lg backdrop-saturate-150;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility card {
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--fg-muted);
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+/* About intro (ScrollExpand): at full bleed the frame settles under a charcoal tint so the intro reads clearly. */
+.about-expand .scroll-expand__scrim {
+  background: linear-gradient(to bottom, rgb(33 33 33 / 0.7), rgb(33 33 33 / 0.84) 55%, rgb(33 33 33 / 0.96));
+}
+
+/* Project orbit: thumbnails sit in grayscale and colour in when hovered or focused (minimal palette). */
+#project-orbit .orbit-image {
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
+}
+#project-orbit .orbit-item:hover .orbit-image,
+#project-orbit .orbit-item:focus-visible .orbit-image {
+  filter: none;
 }

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+  <radialGradient id="bg" cx="70%" cy="0%" r="110%"><stop offset="0" stop-color="#2a2a2e"/><stop offset="0.55" stop-color="#161618"/><stop offset="1" stop-color="#050505"/></radialGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#bg)"/>
+<g>
+  <rect x="0" y="0" width="236" height="750" fill="#050505" fill-opacity="0.6"/>
+  <g transform="translate(28 30) scale(0.34)" fill="#F5F5F7"><path d="M50 21.6A44.6 44.6 0 1 0 82.5 96.7A41.74 41.74 0 1 1 50 21.6Z"/><path d="M50 0L51 59L50 110L49 59Z"/><path d="M50 42Q51.3 57.7 61 59Q51.3 60.3 50 76Q48.7 60.3 39 59Q48.7 57.7 50 42Z"/></g>
+  <text x="70" y="58" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F5F5F7">Nocturnal Tech</text>
+  <g transform="translate(20 110)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Overview</text></g><g transform="translate(20 156)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Sales</text></g><g transform="translate(20 202)"><rect width="196" height="36" rx="10" fill="#ffffff" fill-opacity="0.12"/><circle cx="20" cy="18" r="4" fill="#F5F5F7" opacity="1"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#F5F5F7">Forecast</text></g><g transform="translate(20 248)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Inventory</text></g><g transform="translate(20 294)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Expenses</text></g><g transform="translate(20 340)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Reports</text></g><g transform="translate(20 386)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Team</text></g><g transform="translate(20 432)"><circle cx="20" cy="18" r="4" fill="#C8C8CC" opacity="0.5"/><text x="38" y="24" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Import</text></g>
+  <text x="28" y="712" font-family="Consolas, Menlo, monospace" font-size="12" fill="#C8C8CC" opacity="0.7">EN · MY · TH · ZH</text>
+</g>
+<text x="262" y="62" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#F5F5F7">Forecast</text>
+<text x="1172" y="62" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="13" fill="#C8C8CC">Midnight Bites · All branches</text>
+<g transform="translate(262 96)"><rect width="218" height="112" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="20" y="34" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Revenue (7d)</text>
+     <text x="20" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F5F7">฿412k</text>
+     <text x="20" y="98" font-family="Consolas, Menlo, monospace" font-size="13" fill="#a8d1b6">▲ 8.2% vs last week</text></g>
+<g transform="translate(500 96)"><rect width="218" height="112" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="20" y="34" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Profit</text>
+     <text x="20" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F5F7">฿96k</text>
+     <text x="20" y="98" font-family="Consolas, Menlo, monospace" font-size="13" fill="#a8d1b6">▲ 3.1% margin 23%</text></g>
+<g transform="translate(738 96)"><rect width="218" height="112" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="20" y="34" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Orders</text>
+     <text x="20" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F5F7">2,184</text>
+     <text x="20" y="98" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e89a9a">▼ 1.4% vs last week</text></g>
+<g transform="translate(976 96)"><rect width="218" height="112" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="20" y="34" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#C8C8CC">Run-outs</text>
+     <text x="20" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F5F7">2 items</text>
+     <text x="20" y="98" font-family="Consolas, Menlo, monospace" font-size="13" fill="#e89a9a">within 5 days</text></g>
+<g transform="translate(262 228)"><rect width="690" height="300" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="24" y="30" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F5F7">Sales &amp; forecast</text>
+   <text x="666" y="30" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#C8C8CC">next 7 days · ±9%</text>
+   <g transform="translate(0 20)"><line x1="30" x2="640" y1="40" y2="40" stroke="#ffffff" stroke-opacity="0.06"/><line x1="30" x2="640" y1="113.33333333333333" y2="113.33333333333333" stroke="#ffffff" stroke-opacity="0.06"/><line x1="30" x2="640" y1="186.66666666666666" y2="186.66666666666666" stroke="#ffffff" stroke-opacity="0.06"/><line x1="30" x2="640" y1="260" y2="260" stroke="#ffffff" stroke-opacity="0.06"/>
+     <path d="M30.0 171.2 L52.6 179.6 L75.2 162.7 L97.8 150.0 L120.4 158.5 L143.0 133.1 L165.6 120.4 L188.1 154.2 L210.7 158.5 L233.3 145.8 L255.9 137.3 L278.5 141.5 L301.1 116.2 L323.7 107.7 L346.3 133.1 L368.9 137.3 L391.5 124.6 L414.1 120.4 L436.7 128.8 L459.3 103.5 L481.9 95.0 L481.85185185185185 260 L30 260 Z" fill="#F5F5F7" fill-opacity="0.07"/>
+     <path d="M30.0 171.2 L52.6 179.6 L75.2 162.7 L97.8 150.0 L120.4 158.5 L143.0 133.1 L165.6 120.4 L188.1 154.2 L210.7 158.5 L233.3 145.8 L255.9 137.3 L278.5 141.5 L301.1 116.2 L323.7 107.7 L346.3 133.1 L368.9 137.3 L391.5 124.6 L414.1 120.4 L436.7 128.8 L459.3 103.5 L481.9 95.0" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M481.9 95.0 L504.4 92.8 L527.0 95.5 L549.6 72.8 L572.2 58.8 L594.8 56.9 L617.4 34.4 L640.0 19.0 L640.0 124.4 L617.4 121.7 L594.8 124.6 L572.2 114.3 L549.6 112.9 L527.0 119.9 L504.4 105.7 L481.9 95.0 Z" fill="#C8C8CC" fill-opacity="0.12"/>
+     <path d="M481.9 95.0 L504.4 99.2 L527.0 107.7 L549.6 92.9 L572.2 86.5 L594.8 90.8 L617.4 78.1 L640.0 71.7" fill="none" stroke="#C8C8CC" stroke-width="3" stroke-dasharray="8 7"/>
+     <line x1="481.85185185185185" x2="481.85185185185185" y1="40" y2="260" stroke="#ffffff" stroke-opacity="0.25" stroke-dasharray="3 5"/>
+   </g></g>
+<g transform="translate(972 228)"><rect width="200" height="300" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="20" y="30" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F5F7">Stock</text><g transform="translate(20 66)">
+          <text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Rice</text>
+          <text x="160" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#a8d1b6">ok</text>
+          <rect y="12" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+          <rect y="12" width="131" height="8" rx="4" fill="#F5F5F7" fill-opacity="0.75"/>
+        </g><g transform="translate(20 122)">
+          <text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Chicken</text>
+          <text x="160" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#e89a9a">low</text>
+          <rect y="12" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+          <rect y="12" width="38" height="8" rx="4" fill="#e89a9a" fill-opacity="0.9"/>
+        </g><g transform="translate(20 178)">
+          <text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Coconut milk</text>
+          <text x="160" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#a8d1b6">ok</text>
+          <rect y="12" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+          <rect y="12" width="93" height="8" rx="4" fill="#F5F5F7" fill-opacity="0.75"/>
+        </g><g transform="translate(20 234)">
+          <text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Chili paste</text>
+          <text x="160" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="12" fill="#e89a9a">low</text>
+          <rect y="12" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+          <rect y="12" width="24" height="8" rx="4" fill="#e89a9a" fill-opacity="0.9"/>
+        </g></g>
+<g transform="translate(262 548)"><rect width="440" height="170" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="24" y="30" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F5F7">Busiest hours</text><rect x="28" y="95" width="36" height="55.00000000000001" rx="6" fill="#F5F5F7" fill-opacity="0.625"/><rect x="84" y="70" width="36" height="80" rx="6" fill="#F5F5F7" fill-opacity="0.75"/><rect x="140" y="88" width="36" height="62" rx="6" fill="#F5F5F7" fill-opacity="0.6599999999999999"/><rect x="196" y="60" width="36" height="90" rx="6" fill="#F5F5F7" fill-opacity="0.8"/><rect x="252" y="80" width="36" height="70" rx="6" fill="#F5F5F7" fill-opacity="0.7"/><rect x="308" y="55" width="36" height="95" rx="6" fill="#F5F5F7" fill-opacity="0.825"/><rect x="364" y="65" width="36" height="85" rx="6" fill="#F5F5F7" fill-opacity="0.7749999999999999"/></g>
+<g transform="translate(722 548)"><rect width="450" height="170" rx="18" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.09"/><text x="24" y="30" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#F5F5F7">Branches</text><g transform="translate(24 62)"><text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Sukhumvit</text>
+          <rect x="110" y="-11" width="290" height="12" rx="6" fill="#ffffff" fill-opacity="0.08"/>
+          <rect x="110" y="-11" width="267" height="12" rx="6" fill="#C8C8CC"/></g><g transform="translate(24 98)"><text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Silom</text>
+          <rect x="110" y="-11" width="290" height="12" rx="6" fill="#ffffff" fill-opacity="0.08"/>
+          <rect x="110" y="-11" width="206" height="12" rx="6" fill="#C8C8CC"/></g><g transform="translate(24 134)"><text font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#C8C8CC">Ari</text>
+          <rect x="110" y="-11" width="290" height="12" rx="6" fill="#ffffff" fill-opacity="0.08"/>
+          <rect x="110" y="-11" width="157" height="12" rx="6" fill="#C8C8CC"/></g></g>
+</svg>
