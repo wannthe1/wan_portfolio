@@ -44,3 +44,6 @@ next-env.d.ts
 # local editor / agent settings
 .vscode/
 .claude/
+
+.vercel
+.env*
