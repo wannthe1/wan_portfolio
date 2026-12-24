@@ -59,7 +59,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
       from: process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
-      to: process.env.CONTACT_TO_EMAIL || profile.email,
+      to: process.env.CONTACT_TO_EMAIL || profile.formInbox,
       replyTo: values.email,
       subject: `Portfolio enquiry from ${values.name}`,
       text: `From: ${values.name} <${values.email}>\n\n${values.message}`,

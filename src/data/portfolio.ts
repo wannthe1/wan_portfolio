@@ -15,6 +15,7 @@ export type SocialKind =
   | "tiktok"
   | "github"
   | "email"
+  | "studentEmail"
   | "linkedin"
   | "phone";
 
@@ -36,7 +37,10 @@ export interface Profile {
   university: string;
   availability: string;
   focusAreas: string[];
+  /** Main contact address: shown on the site, ID card and résumé */
   email: string;
+  /** Where the contact form delivers. Must be the Resend account's own address until a sending domain is verified. */
+  formInbox: string;
   resumeUrl: string;
   /** File name visitors get when they download the résumé */
   resumeFileName: string;
@@ -169,7 +173,8 @@ export const profile: Profile = {
   university: "B.S. in Information Technology, Stamford International University",
   availability: "Open to Software Engineering & Product Roles",
   focusAreas: ["Full-Stack Engineering", "Real-Time Systems", "Applied AI/ML"],
-  email: "wannnthe1@gmail.com",
+  email: "2403200009@students.stamford.edu",
+  formInbox: "wannnthe1@gmail.com",
   resumeUrl: "/resume.pdf",
   resumeFileName: "Thiha_Resume.pdf",
   // Professional photo (head and shoulders, 4:5). The ID card art embeds its own crop — see public/lanyard/card-front.svg.
@@ -180,6 +185,7 @@ export const profile: Profile = {
   socials: [
     { kind: "line", label: "LINE", href: "https://line.me/ti/p/~wannisthe1", handle: "~wannisthe1", color: "#06c755" },
     { kind: "github", label: "GitHub", href: "https://github.com/wannthe1", handle: "@wannthe1" },
+    { kind: "studentEmail", label: "Student Mail", href: "mailto:2403200009@students.stamford.edu", handle: "2403200009@students.stamford.edu" },
     { kind: "email", label: "Gmail", href: "mailto:wannnthe1@gmail.com", handle: "wannnthe1@gmail.com", color: "#ea4335" },
     { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/thiha-076a102b6/", handle: "in/thiha-076a102b6", color: "#0a66c2" },
     { kind: "phone", label: "Phone", href: "tel:+66653325337", handle: "065 332 5337", color: "#22c55e" },

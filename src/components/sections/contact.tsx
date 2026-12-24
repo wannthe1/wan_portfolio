@@ -33,11 +33,15 @@ function CopyEmail() {
       onClick={copy}
       className="group flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-bg px-4 py-3 text-left transition-colors hover:border-border-strong"
     >
-      <span>
+      <span className="min-w-0">
         <span className="block text-xs text-fg-subtle">
           <T v={ui.email} />
         </span>
-        <span className="font-mono text-sm">{profile.email}</span>
+        {/* Long addresses wrap before the @ on narrow phones */}
+        <span className="font-mono text-sm wrap-anywhere">
+          {profile.email.split("@")[0]}
+          <wbr />@{profile.email.split("@")[1]}
+        </span>
       </span>
       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-muted group-hover:text-fg" aria-live="polite">
         {copied ? (

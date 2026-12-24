@@ -68,7 +68,7 @@ public/
 Edit content here only — components must not hard-code copy, links or project data.
 
 - `site: SiteConfig` — production URL (`site.url`, used by metadata/sitemap/robots), title, description, keywords
-- `profile: Profile` — name, nickname, headline, location, university, availability, focusAreas, email, resumeUrl, resumeFileName, portrait, aboutMedia, socials[] (`kind, label, href, handle, color?` — order = socials loop order; kinds: facebook, line, instagram, tiktok, github, email, linkedin, phone), bio
+- `profile: Profile` — name, nickname, headline, location, university, availability, focusAreas, email (main contact address), formInbox (where the contact form delivers), resumeUrl, resumeFileName, portrait, aboutMedia, socials[] (`kind, label, href, handle, color?` — order = socials loop order; kinds: facebook, line, instagram, tiktok, github, email, studentEmail, linkedin, phone), bio
 - `projects: Project[]` — order = display order and prev/next order
   - `slug` (route `/projects/[slug]`), `title`, `kicker`, `category` (one of `projectCategories`), `summary`, `year`, `role`, `status`, `stack[]`, `highlights[]`, `links { github?, live?, play? }` (`play` = game page, e.g. Roblox → "Play on Roblox" button), `image` (path in `/public`)
   - `caseStudy`: `problem[]`, `architecture { summary, layers[{ name, nodes[{ id, label, detail }] }], flow[] }`, `decisions[{ title, decision, rationale }]`, `outcomes[{ value, label }]`, `learnings[]`
@@ -102,5 +102,5 @@ The home page switches between English, Burmese (`my`), Chinese (`zh`) and Thai 
 See `.env.example`. Without `RESEND_API_KEY` the contact form validates normally and shows a friendly "email me directly" fallback.
 
 - `RESEND_API_KEY` — Resend API key
-- `CONTACT_TO_EMAIL` — inbox that receives messages (defaults to `profile.email`)
+- `CONTACT_TO_EMAIL` — inbox that receives messages (defaults to `profile.formInbox`; Resend only delivers to its own account address until a domain is verified)
 - `CONTACT_FROM_EMAIL` — verified sender (defaults to `onboarding@resend.dev`)

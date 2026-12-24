@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import { SiFacebook, SiGithub, SiGmail, SiInstagram, SiLine, SiTiktok } from "react-icons/si";
-import { FaLinkedin, FaPhone } from "react-icons/fa6";
+import { FaGraduationCap, FaLinkedin, FaPhone } from "react-icons/fa6";
 import type { SocialKind } from "@/data/portfolio";
 
 /* Social logos come from react-icons (lucide has no brand icons); they size to 1em unless given a class.
@@ -35,6 +35,7 @@ const socialIcons: Record<SocialKind, ComponentType<{ className?: string; "aria-
   tiktok: SiTiktok,
   github: SiGithub,
   email: SiGmail,
+  studentEmail: FaGraduationCap,
   linkedin: FaLinkedin,
   phone: FaPhone,
 };

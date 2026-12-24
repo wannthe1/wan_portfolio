@@ -15,8 +15,8 @@ export function Footer() {
               <li key={s.kind}>
                 <a
                   href={s.href}
-                  target={s.kind === "email" || s.kind === "phone" ? undefined : "_blank"}
-                  rel={s.kind === "email" || s.kind === "phone" ? undefined : "noreferrer"}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noreferrer" : undefined}
                   aria-label={s.label}
                   className="inline-flex size-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg"
                 >
