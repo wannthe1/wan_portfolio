@@ -1,7 +1,6 @@
 /**
  * Single source of truth for all portfolio content.
  * Edit copy, links, projects and timeline entries here — components only render this data.
- * See CLAUDE.md for the schema contract.
  */
 
 /* ------------------------------------------------------------------ */
