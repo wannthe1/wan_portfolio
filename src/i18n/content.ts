@@ -38,6 +38,15 @@ export const timelineTr: Record<string, { title?: Partial<Tr>; org?: Tr; period?
       th: "วิชาเอกวิทยาการข้อมูล นักศึกษาปีสุดท้ายในกรุงเทพฯ ที่เน้นวิศวกรรมซอฟต์แวร์ ระบบข้อมูล และความปลอดภัย รายวิชาที่เกี่ยวข้องอยู่ด้านล่าง",
     },
   },
+  "Machine Learning Developer — Game Chat Moderation": {
+    title: { zh: "机器学习开发者 — Game Chat Moderation" },
+    org: { my: "ကိုယ်ပိုင် ပရောဂျက်", zh: "独立项目", th: "โปรเจกต์ส่วนตัว" },
+    description: {
+      my: "ဂိမ်း chat ထဲရှိ ရိုင်းစိုင်းသော စာများနှင့် လိမ်လည်စာများကို ရှာဖွေရန် DistilBERT model ကို fine-tune လုပ်ပြီး API နှင့် moderator dashboard ကို တည်ဆောက်ခဲ့သည်။ ပထမဗားရှင်းတွင် တွေ့ရသော ဘက်လိုက်မှုကို ရှာဖွေ လျှော့ချခဲ့သည်။",
+      zh: "微调 DistilBERT 模型，用于识别游戏聊天中的恶意言论和诈骗信息，并围绕它开发了 API 和审核员仪表盘。发现并减轻了首版模型中的偏见。",
+      th: "ปรับแต่งโมเดล DistilBERT เพื่อตรวจจับข้อความหยาบคายและข้อความหลอกลวงในแชตเกม พร้อมสร้าง API และแดชบอร์ดสำหรับผู้ดูแล รวมถึงค้นหาและลดอคติที่พบในเวอร์ชันแรก",
+    },
+  },
   "Full-Stack Engineer — Nocturnal Tech Dashboard": {
     title: { zh: "全栈工程师 — Nocturnal Tech Dashboard" },
     org: { my: "ကိုယ်ပိုင် ပရောဂျက်", zh: "独立项目", th: "โปรเจกต์ส่วนตัว" },
@@ -71,6 +80,14 @@ export const timelineTr: Record<string, { title?: Partial<Tr>; org?: Tr; period?
 
 /** Project kicker + summary, keyed by slug (case-study pages stay in English). */
 export const projectTr: Record<string, { kicker: Tr; summary: Tr }> = {
+  "game-chat-moderation": {
+    kicker: { my: "Machine Learning နှင့် NLP", zh: "机器学习与自然语言处理", th: "แมชชีนเลิร์นนิงและ NLP" },
+    summary: {
+      my: "ဂိမ်း chat အတွက် ရိုင်းစိုင်းသော စာများနှင့် လိမ်လည်စာများကို ရှာဖွေသည့်စနစ် — fine-tune လုပ်ထားသော DistilBERT model က စာတိုင်းကို အမှတ်ပေးပြီး API က ခွင့်ပြု၊ ပိတ်ဆို့ သို့မဟုတ် လူထံ ပို့ပေးသည်။ မသေချာသော စာများကို moderator များက dashboard တွင် ဆုံးဖြတ်သည်။",
+      zh: "面向游戏聊天的恶意言论与诈骗检测：微调后的 DistilBERT 模型为每条消息打分，API 决定放行、拦截或转交人工，拿不准的消息由审核员在仪表盘中处理。",
+      th: "ระบบตรวจจับข้อความหยาบคายและข้อความหลอกลวงในแชตเกม โมเดล DistilBERT ที่ปรับแต่งแล้วให้คะแนนทุกข้อความ จากนั้น API จะอนุญาต บล็อก หรือส่งให้คนตรวจ และผู้ดูแลตัดสินข้อความที่ไม่แน่ใจในแดชบอร์ด",
+    },
+  },
   "tableorder-mm": {
     kicker: { my: "စားသောက်ဆိုင်များအတွက် QR မှာယူမှုစနစ်", zh: "餐厅二维码点餐系统", th: "ระบบสั่งอาหารผ่าน QR สำหรับร้านอาหาร" },
     summary: {

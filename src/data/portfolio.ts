@@ -54,6 +54,7 @@ export interface Profile {
 }
 
 export const projectCategories = [
+  "AI / ML",
   "Full-Stack",
   "Systems & Security",
   "Game & Product",
@@ -109,7 +110,7 @@ export interface Project {
   summary: string;
   year: string;
   role: string;
-  status: "Shipped" | "In Production" | "Live" | "Live Testing" | "Coursework";
+  status: "Shipped" | "In Production" | "Live" | "Live Testing" | "Working Prototype" | "Coursework";
   stack: string[];
   highlights: string[];
   /** play = the game page (e.g. Roblox) — shows a "Play" button */
@@ -194,6 +195,102 @@ export const profile: Profile = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "game-chat-moderation",
+    title: "Game Chat Moderation",
+    kicker: "Machine Learning & NLP",
+    category: "AI / ML",
+    summary:
+      "Toxicity and scam detection for game chat: a fine-tuned DistilBERT model scores each message, an API allows it, blocks it or sends it to a person, and moderators settle the unsure ones in a dashboard.",
+    year: "2026",
+    role: "Solo Developer",
+    status: "Working Prototype",
+    stack: ["Python", "PyTorch", "Hugging Face", "scikit-learn", "ONNX Runtime", "FastAPI"],
+    highlights: [
+      "F1 of 0.825 on 4,281 real Dota 2 messages from matches the model never saw",
+      "Undoes disguised spelling (“tr4sh” → “trash”), catching 13–14 of 16 disguised insults instead of 3–4",
+      "About 13 ms per message on a laptop CPU, no GPU needed",
+    ],
+    links: { github: "https://github.com/wannthe1/game-chat-moderation" },
+    image: "/projects/game-chat-moderation-dashboard.jpg",
+    caseStudy: {
+      problem: [
+        "Game chat moves too fast for people to read all of it, and simple word lists fail both ways: they miss insults spelled “tr4sh” and flag harmless messages that happen to contain a listed word.",
+        "A model that is sometimes wrong also can’t be the only judge. The goal was a system that acts alone when it is confident, asks a person when it isn’t, and is honest about where it fails.",
+      ],
+      architecture: {
+        summary:
+          "Training happens offline in PyTorch. The finished model is exported to ONNX, so the API runs on an ordinary CPU without PyTorch. Every message is cleaned, scored and passed through a small policy file that decides what happens to it.",
+        layers: [
+          {
+            name: "Model",
+            nodes: [
+              { id: "decode", label: "Text Decoder", detail: "undoes disguised spelling" },
+              { id: "bert", label: "DistilBERT", detail: "toxic + scam · ONNX" },
+              { id: "calib", label: "Calibration", detail: "Platt scaling" },
+            ],
+          },
+          {
+            name: "Service",
+            nodes: [
+              { id: "api", label: "FastAPI", detail: "single + batch scoring" },
+              { id: "policy", label: "Policy", detail: "allow · review · block" },
+            ],
+          },
+          {
+            name: "People",
+            nodes: [
+              { id: "dash", label: "Moderator Dashboard", detail: "review queue · undo" },
+              { id: "export", label: "Decision Export", detail: "labels for retraining" },
+            ],
+          },
+        ],
+        flow: [
+          "A message reaches the API, which cleans the text and undoes disguised spelling before the model reads it.",
+          "DistilBERT gives it a toxic score and a scam score, and calibration makes those scores behave roughly like probabilities.",
+          "The policy file decides: toxic messages go to review at 0.20 and are blocked at 0.90, while scams always go to a person.",
+          "Moderators mark each message harmless, toxic or scam with buttons or keys. Blocked messages have their own list, so wrong blocks get noticed.",
+          "Decisions download as training data. The text of allowed messages is never stored, and flagged text is deleted after 30 days.",
+        ],
+      },
+      decisions: [
+        {
+          title: "Re-split the data by match",
+          decision: "Rebuilt the training and test sets so no match appears in both.",
+          rationale:
+            "The dataset’s official files share 1,772 matches, so a model could score well by recognising conversations it had already seen. The new split measures messages from matches that are truly new.",
+        },
+        {
+          title: "Trace the bias, then report what’s left",
+          decision: "Added real comments and short templates after the first model treated the word “gay” as an insult.",
+          rationale:
+            "93% of the training messages containing that word were toxic. Correct answers on harmless identity messages rose from 14–16 to 18–20 out of 20, but false alarms on real-world comments did not fall (6% before, 8% after), and the project says so.",
+        },
+        {
+          title: "Decode the text instead of training on disguises",
+          decision: "A decoder rewrites disguised spelling before the model reads it.",
+          rationale:
+            "Training on disguised copies barely helped and made normal chat worse. Decoding worked, for a small cost: PR-AUC on normal chat went from 0.889 to 0.884.",
+        },
+        {
+          title: "Never auto-block scams",
+          decision: "Suspected scams always go to a person, however confident the model is.",
+          rationale:
+            "A cutoff that was 99% precise on validation data blocked 28 of 165 harmless messages in the test, all from one phrase. A wrong block costs more than a short review.",
+        },
+      ],
+      outcomes: [
+        { value: "0.825", label: "F1 for toxicity on unseen matches (TF-IDF baseline: 0.806)" },
+        { value: "13–14 / 16", label: "disguised insults caught in a small test, up from 3–4" },
+        { value: "13 ms", label: "typical time per message on a laptop CPU" },
+      ],
+      learnings: [
+        "Check the split before trusting the score: leaked matches make any model look better than it is.",
+        "On real chat, fine-tuning beat a simple TF-IDF baseline by only a little. The bigger gains came from studying the mistakes.",
+        "Scam data and the hand-written tests were created with an AI assistant and are small, so those scores are rough. Sarcasm is still missed.",
+      ],
+    },
+  },
   {
     // Built with a teammate (GitHub: n1-ckel); published on wannthe1 with their permission, MIT-licensed, credited in the README.
     slug: "tableorder-mm",
@@ -482,7 +579,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Backend & Data",
     icon: "database",
-    skills: ["Node.js", "PostgreSQL", "Supabase", "Firebase", "Prisma ORM"],
+    skills: ["Node.js", "FastAPI", "PostgreSQL", "Supabase", "Firebase", "Prisma ORM"],
   },
   {
     title: "Infrastructure & Tools",
@@ -492,7 +589,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "AI / ML & Data",
     icon: "brain",
-    skills: ["Altair AI Studio", "Classification Models", "Neural Networks", "Data Mining", "Data Warehousing"],
+    skills: ["PyTorch", "Hugging Face", "scikit-learn", "Altair AI Studio", "Classification Models", "Neural Networks", "Data Mining", "Data Warehousing"],
   },
 ];
 
@@ -516,6 +613,15 @@ export const education: TimelineEntry[] = [
 ];
 
 export const experience: TimelineEntry[] = [
+  {
+    title: "Machine Learning Developer — Game Chat Moderation",
+    org: "Independent Project",
+    period: "2026",
+    badge: "AI / ML",
+    description:
+      "Fine-tuned a DistilBERT model to detect toxic and scam messages in game chat, then built the API and moderator dashboard around it. Found and reduced a bias in the first version.",
+    tags: ["Python", "PyTorch", "FastAPI"],
+  },
   {
     title: "Full-Stack Engineer — Nocturnal Tech Dashboard",
     org: "Independent Project",
