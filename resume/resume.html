@@ -70,11 +70,25 @@
 
 <section>
   <h2>Summary</h2>
-  <p class="summary">Final-year Information Technology student who has built two live Next.js restaurant systems with real-time ordering, database-level access control and statistical forecasting, and a multiplayer Roblox game now in testing. Comfortable owning a feature end to end, from schema and security rules to UI and deployment. Seeking an internship in full-stack development or applied AI/ML.</p>
+  <p class="summary">Final-year Information Technology student who has built two live Next.js restaurant systems with real-time ordering, database-level access control and statistical forecasting, a chat moderation system around a fine-tuned DistilBERT model, and a multiplayer Roblox game now in testing. Comfortable owning a feature end to end, from data and security rules to UI and deployment. Seeking an internship in full-stack development or applied AI/ML.</p>
 </section>
 
 <section>
   <h2>Projects</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title">Game Chat Moderation — Toxicity &amp; Scam Detection</p>
+      <p class="entry-date">2026</p>
+    </div>
+    <p class="entry-sub">Solo developer · Python, PyTorch, Hugging Face, ONNX, FastAPI ·
+      <a href="https://github.com/wannthe1/game-chat-moderation">GitHub</a></p>
+    <ul>
+      <li>Fine-tuned DistilBERT to flag toxic chat, with an F1 of 0.825 on 4,281 real messages from unseen matches.</li>
+      <li>Found and fixed a data leak: 1,772 matches appeared in both the training and validation files.</li>
+      <li>Built the scoring API (about 13 ms per message on a laptop CPU) and a dashboard for human review.</li>
+    </ul>
+  </div>
 
   <div class="entry">
     <div class="entry-head">
@@ -140,8 +154,8 @@
   <ul>
     <li><strong>Programming:</strong> TypeScript, JavaScript, Python, SQL, Java, Luau</li>
     <li><strong>Web:</strong> Next.js, React, Node.js, Tailwind CSS, HTML, CSS</li>
-    <li><strong>Data &amp; Backend:</strong> PostgreSQL, Supabase (Row Level Security), Firebase (Firestore, Auth), Prisma ORM</li>
-    <li><strong>AI/ML &amp; Data:</strong> Time-series forecasting, classification models, neural networks, data mining, data warehousing, Altair AI Studio</li>
+    <li><strong>Data &amp; Backend:</strong> FastAPI, PostgreSQL, Supabase (Row Level Security), Firebase (Firestore, Auth), Prisma ORM</li>
+    <li><strong>AI/ML &amp; Data:</strong> PyTorch, Hugging Face, scikit-learn, text classification, time-series forecasting, data mining, data warehousing, Altair AI Studio</li>
     <li><strong>Tools:</strong> Git, GitHub, Docker, Linux (Ubuntu), Vercel, VirtualBox, Cisco networking</li>
     <li><strong>Languages:</strong> Burmese (native), English (fluent)</li>
   </ul>
